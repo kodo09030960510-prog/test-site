@@ -1,0 +1,2418 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>情報処理検定（筆記編）完全対策マスター</title>
+<style>
+  :root {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --primary-light: #eef2ff;
+    --primary-border: #c7d2fe;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --text-main: #0f172a;
+    --text-sub: #475569;
+    --text-muted: #94a3b8;
+    --border: #e2e8f0;
+    --success: #10b981;
+    --success-bg: #ecfdf5;
+    --success-border: #a7f3d0;
+    --danger: #ef4444;
+    --danger-bg: #fef2f2;
+    --danger-border: #fecaca;
+    --warning: #f59e0b;
+    --warning-bg: #fffbeb;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+    --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+    background-color: var(--bg);
+    color: var(--text-main);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #312e81 0%, #4f46e5 100%);
+    color: #ffffff;
+    padding: 16px 20px;
+    box-shadow: var(--shadow-md);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-badge {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .brand h1 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .stats-pill-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+  }
+
+  .stat-pill {
+    background: rgba(15, 23, 42, 0.35);
+    padding: 5px 12px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+  }
+
+  .stat-pill span.val {
+    color: #a5b4fc;
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+
+  /* Main Container */
+  main {
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+    flex: 1;
+  }
+
+  /* Navigation Tabs */
+  .nav-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    background: var(--surface);
+    padding: 6px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+
+  .tab-btn {
+    border: none;
+    background: transparent;
+    padding: 12px 8px;
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-sub);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  @media (min-width: 640px) {
+    .tab-btn {
+      flex-direction: row;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.95rem;
+    }
+  }
+
+  .tab-btn:hover {
+    background: var(--bg);
+    color: var(--text-main);
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .tab-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  /* Cards & Panels */
+  .panel {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+
+  @media (min-width: 640px) {
+    .panel {
+      padding: 28px;
+    }
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* Quiz Setup Screen */
+  .section-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-main);
+  }
+
+  .unit-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  @media (min-width: 640px) {
+    .unit-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .unit-card {
+    border: 2px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    background: var(--surface);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: relative;
+  }
+
+  .unit-card:hover {
+    border-color: var(--primary-border);
+    background: #fafaff;
+  }
+
+  .unit-card.selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+
+  .unit-card.weak-mode {
+    border-color: #fecaca;
+    background: #fffafa;
+  }
+
+  .unit-card.weak-mode.selected {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+  }
+
+  .unit-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+    font-size: 0.95rem;
+  }
+
+  .unit-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--text-sub);
+    border: 1px solid var(--border);
+  }
+
+  .unit-card.selected .unit-badge {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .unit-card.weak-mode.selected .unit-badge {
+    background: var(--danger);
+    border-color: var(--danger);
+  }
+
+  .unit-desc {
+    font-size: 0.8rem;
+    color: var(--text-sub);
+  }
+
+  .count-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+
+  .count-pills {
+    display: flex;
+    gap: 8px;
+  }
+
+  .count-pill {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    color: var(--text-sub);
+    transition: all 0.15s;
+  }
+
+  .count-pill.selected {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #ffffff;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    font-size: 0.95rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:disabled {
+    background: var(--text-muted);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .btn-secondary {
+    background: var(--bg);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+  }
+
+  .btn-secondary:hover {
+    background: #e2e8f0;
+  }
+
+  .btn-danger-outline {
+    background: transparent;
+    color: var(--danger);
+    border: 1px solid var(--danger-border);
+    font-size: 0.8rem;
+    padding: 8px 14px;
+  }
+
+  .btn-danger-outline:hover {
+    background: var(--danger-bg);
+  }
+
+  .btn-full {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.05rem;
+  }
+
+  /* Active Quiz View */
+  .quiz-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-sub);
+  }
+
+  .quiz-unit-tag {
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 22px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), #818cf8);
+    transition: width 0.3s ease;
+    border-radius: 999px;
+  }
+
+  .question-text {
+    font-size: 1.12rem;
+    font-weight: 800;
+    line-height: 1.55;
+    margin-bottom: 20px;
+    color: var(--text-main);
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-btn {
+    width: 100%;
+    text-align: left;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--border);
+    background: var(--surface);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+
+  .option-btn:disabled {
+    cursor: default;
+  }
+
+  .option-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 0.8rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .option-btn.correct {
+    border-color: var(--success);
+    background: var(--success-bg);
+    color: #065f46;
+  }
+
+  .option-btn.correct .option-label {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+
+  .option-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+    color: #991b1b;
+  }
+
+  .option-btn.wrong .option-label {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  /* Feedback Box */
+  .feedback-box {
+    margin-top: 20px;
+    padding: 18px;
+    border-radius: var(--radius-md);
+    border-left: 5px solid var(--primary);
+    background: #f8fafc;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .feedback-box.is-correct {
+    border-left-color: var(--success);
+    background: var(--success-bg);
+  }
+
+  .feedback-box.is-wrong {
+    border-left-color: var(--danger);
+    background: var(--danger-bg);
+  }
+
+  .feedback-header {
+    font-weight: 800;
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .feedback-box.is-correct .feedback-header { color: #065f46; }
+  .feedback-box.is-wrong .feedback-header { color: #991b1b; }
+
+  .feedback-exp {
+    font-size: 0.92rem;
+    color: var(--text-main);
+    margin-bottom: 10px;
+  }
+
+  .feedback-point {
+    font-size: 0.84rem;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    color: var(--text-sub);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  /* Quiz Result View */
+  .result-hero {
+    text-align: center;
+    padding: 16px 0 24px;
+  }
+
+  .score-circle {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    border: 6px solid var(--primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+  }
+
+  .score-num {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--primary);
+    line-height: 1.1;
+  }
+
+  .score-sub {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-sub);
+  }
+
+  .review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .review-item {
+    padding: 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+
+  .review-item.bad {
+    border-left: 4px solid var(--danger);
+  }
+
+  .review-item.good {
+    border-left: 4px solid var(--success);
+  }
+
+  /* Flashcards Mode */
+  .fc-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+
+  select.form-select {
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-main);
+    cursor: pointer;
+  }
+
+  .flashcard-stage {
+    perspective: 1000px;
+    margin-bottom: 18px;
+  }
+
+  .flashcard {
+    width: 100%;
+    min-height: 260px;
+    background: var(--surface);
+    border: 2px solid var(--primary-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    position: relative;
+    user-select: none;
+  }
+
+  .flashcard:hover {
+    border-color: var(--primary);
+  }
+
+  .flashcard.flipped {
+    background: #fafaff;
+    border-color: var(--primary);
+  }
+
+  .fc-top-bar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .fc-status-badge {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+  }
+
+  .fc-status-badge.mastered {
+    background: var(--success-bg);
+    color: #065f46;
+  }
+
+  .fc-status-badge.unmastered {
+    background: var(--warning-bg);
+    color: #92400e;
+  }
+
+  .fc-body {
+    margin: auto 0;
+    padding: 20px 0;
+    width: 100%;
+  }
+
+  .fc-term {
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+
+  .fc-hint {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .fc-def {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.65;
+  }
+
+  .fc-action-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .btn-master {
+    background: var(--success-bg);
+    color: #065f46;
+    border: 1.5px solid var(--success-border);
+  }
+
+  .btn-master:hover {
+    background: #d1fae5;
+  }
+
+  .btn-review {
+    background: var(--warning-bg);
+    color: #92400e;
+    border: 1.5px solid #fde68a;
+  }
+
+  .btn-review:hover {
+    background: #fef3c7;
+  }
+
+  .fc-nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Summary Notes & Red Sheet Mode */
+  .notes-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  @media (min-width: 640px) {
+    .notes-toolbar {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .search-input {
+    flex: 1;
+    padding: 11px 16px;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--border);
+    font-size: 0.95rem;
+    background: var(--surface);
+  }
+
+  .search-input:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  .red-sheet-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border-radius: var(--radius-md);
+    border: 2px solid #f43f5e;
+    background: #fff1f2;
+    color: #be123c;
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+
+  .red-sheet-toggle.active {
+    background: #e11d48;
+    color: #ffffff;
+  }
+
+  .note-category {
+    margin-bottom: 24px;
+  }
+
+  .note-cat-title {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--primary);
+    padding: 8px 14px;
+    background: var(--primary-light);
+    border-radius: var(--radius-sm);
+    margin-bottom: 12px;
+    border-left: 4px solid var(--primary);
+  }
+
+  .note-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .note-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  @media (min-width: 640px) {
+    .note-card {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 16px;
+    }
+  }
+
+  .note-term {
+    font-weight: 800;
+    color: var(--text-main);
+    font-size: 0.95rem;
+    min-width: 210px;
+    flex-shrink: 0;
+  }
+
+  .note-desc {
+    font-size: 0.9rem;
+    color: var(--text-sub);
+    flex: 1;
+  }
+
+  /* Red Sheet Masking */
+  .red-sheet-active .maskable {
+    background-color: #fb7185;
+    color: transparent;
+    border-radius: 4px;
+    padding: 1px 6px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.15s ease;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  .red-sheet-active .maskable:hover,
+  .red-sheet-active .maskable.revealed {
+    background-color: #ffe4e6;
+    color: #be123c;
+  }
+
+  /* Custom Toast / Modal */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #1e293b;
+    color: #ffffff;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    box-shadow: var(--shadow-lg);
+    z-index: 100;
+    opacity: 0;
+    transition: all 0.25s ease;
+    pointer-events: none;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Confirm Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 90;
+  }
+
+  .modal-box {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-badge">筆記編対策</span>
+      <h1>情報処理検定 マスター演習</h1>
+    </div>
+    <div class="stats-pill-group">
+      <div class="stat-pill" title="累計正答率">
+        正答率 <span class="val" id="header-accuracy">--%</span>
+      </div>
+      <div class="stat-pill" title="復習が必要な問題数">
+        要復習 <span class="val" id="header-weak-count">0問</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- モード切替タブ -->
+  <nav class="nav-tabs" aria-label="学習モード切替">
+    <button class="tab-btn active" data-tab="quiz" onclick="switchTab('quiz')">
+      <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>4択クイズ演習</span>
+    </button>
+    <button class="tab-btn" data-tab="flashcard" onclick="switchTab('flashcard')">
+      <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M7 10h10M7 14h6"/></svg>
+      <span>一問一答カード</span>
+    </button>
+    <button class="tab-btn" data-tab="notes" onclick="switchTab('notes')">
+      <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>直前まとめノート</span>
+    </button>
+  </nav>
+
+  <!-- ==================== 1. 4択クイズ演習 ==================== -->
+  <section id="view-quiz">
+    <!-- 出題設定パネル -->
+    <div id="quiz-setup" class="panel">
+      <div class="section-title">
+        <span>1. 出題単元を選択してください</span>
+      </div>
+
+      <div class="unit-grid" id="unit-selector">
+        <button class="unit-card selected" data-unit="all" onclick="selectUnit('all')">
+          <div class="unit-card-header">
+            <span>全単元ミックス（総合演習）</span>
+            <span class="unit-badge" id="badge-all">全48問</span>
+          </div>
+          <div class="unit-desc">すべての範囲からバランスよくランダム出題</div>
+        </button>
+
+        <button class="unit-card" data-unit="1" onclick="selectUnit('1')">
+          <div class="unit-card-header">
+            <span>1. 情報モラル・ハード・ファイル</span>
+            <span class="unit-badge" id="badge-1">16問</span>
+          </div>
+          <div class="unit-desc">著作権・産業財産権・CPU/HDD・文字コード・拡張子</div>
+        </button>
+
+        <button class="unit-card" data-unit="2" onclick="selectUnit('2')">
+          <div class="unit-card-header">
+            <span>2. ネットワークの仕組みと活用</span>
+            <span class="unit-badge" id="badge-2">14問</span>
+          </div>
+          <div class="unit-desc">IPアドレス・プロトコル・機器・サーバ・処理形態・暗号</div>
+        </button>
+
+        <button class="unit-card" data-unit="3" onclick="selectUnit('3')">
+          <div class="unit-card-header">
+            <span>3. 情報セキュリティの確保</span>
+            <span class="unit-badge" id="badge-3">10問</span>
+          </div>
+          <div class="unit-desc">3大要素・サイバー攻撃・VPN/DMZ・生体認証・電子署名</div>
+        </button>
+
+        <button class="unit-card" data-unit="4" onclick="selectUnit('4')">
+          <div class="unit-card-header">
+            <span>4. プレゼンテーション</span>
+            <span class="unit-badge" id="badge-4">8問</span>
+          </div>
+          <div class="unit-desc">3要素・非言語表現・話しの構成・トップダウン・形式とツール</div>
+        </button>
+
+        <button class="unit-card weak-mode" data-unit="weak" onclick="selectUnit('weak')">
+          <div class="unit-card-header">
+            <span>🔥 間違えた問題だけ復習</span>
+            <span class="unit-badge" id="badge-weak">0問</span>
+          </div>
+          <div class="unit-desc">過去に不正解だった問題を重点的に克服します</div>
+        </button>
+      </div>
+
+      <div class="count-row">
+        <div>
+          <span style="font-weight: 800; font-size: 0.95rem; margin-right: 12px;">2. 出題数</span>
+          <div class="count-pills" style="display: inline-flex; margin-top: 6px;">
+            <button class="count-pill selected" data-count="10" onclick="selectCount(10)">10問</button>
+            <button class="count-pill" data-count="20" onclick="selectCount(20)">20問</button>
+            <button class="count-pill" data-count="999" onclick="selectCount(999)">全問</button>
+          </div>
+        </div>
+        <button class="btn btn-danger-outline" onclick="openResetModal()">学習履歴をリセット</button>
+      </div>
+
+      <button class="btn btn-primary btn-full" id="start-quiz-btn" onclick="startQuiz()">
+        テスト演習をスタートする
+      </button>
+    </div>
+
+    <!-- 問題解答パネル -->
+    <div id="quiz-active" class="panel hidden">
+      <div class="quiz-meta">
+        <span class="quiz-unit-tag" id="q-unit-label">単元1</span>
+        <span id="q-counter">第 1 / 10 問</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="q-progress" style="width: 10%;"></div>
+      </div>
+
+      <div class="question-text" id="q-text">問題文がここに表示されます</div>
+      <div class="options-list" id="q-options"></div>
+
+      <div id="q-feedback" class="feedback-box hidden">
+        <div class="feedback-header" id="fb-title">正解！</div>
+        <div class="feedback-exp" id="fb-exp"></div>
+        <div class="feedback-point" id="fb-point"></div>
+        <div style="margin-top: 14px; text-align: right;">
+          <button class="btn btn-primary" id="next-q-btn" onclick="nextQuestion()">次の問題へ →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 結果パネル -->
+    <div id="quiz-result" class="panel hidden">
+      <div class="result-hero">
+        <div class="score-circle">
+          <div class="score-num" id="res-score">8/10</div>
+          <div class="score-sub" id="res-rate">正答率 80%</div>
+        </div>
+        <h2 id="res-message" style="font-size: 1.3rem; font-weight: 800; margin-bottom: 6px;">お疲れさまでした！</h2>
+        <p style="font-size: 0.9rem; color: var(--text-sub);">間違えた問題は自動的に「要復習リスト」に登録されました。</p>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 20px;">
+        <button class="btn btn-primary" onclick="retrySameQuiz()">同じ条件でもう一度</button>
+        <button class="btn btn-secondary" onclick="backToQuizSetup()">単元選択に戻る</button>
+      </div>
+
+      <div class="section-title">今回の解答振り返り</div>
+      <div class="review-list" id="res-review-list"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. 一問一答・暗記カード ==================== -->
+  <section id="view-flashcard" class="panel hidden">
+    <div class="fc-controls">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+        <select id="fc-unit-select" class="form-select" onchange="filterFlashcards()">
+          <option value="all">すべての単元</option>
+          <option value="1">1. モラル・ハード・ファイル</option>
+          <option value="2">2. ネットワークの仕組み</option>
+          <option value="3">3. セキュリティの確保</option>
+          <option value="4">4. プレゼンテーション</option>
+        </select>
+        <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.88rem; font-weight: 700; cursor: pointer; background: var(--bg); padding: 9px 12px; border-radius: var(--radius-md); border: 1px solid var(--border);">
+          <input type="checkbox" id="fc-only-unmastered" onchange="filterFlashcards()">
+          <span>まだ不安（要復習）のみ</span>
+        </label>
+      </div>
+      <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-sub);" id="fc-counter">1 / 60</div>
+    </div>
+
+    <div class="flashcard-stage">
+      <div class="flashcard" id="flashcard-box" onclick="flipFlashcard()" tabindex="0" role="button" aria-label="カードをめくる">
+        <div class="fc-top-bar">
+          <span id="fc-unit-badge">単元1</span>
+          <span class="fc-status-badge unmastered" id="fc-status-badge">未習得</span>
+        </div>
+        <div class="fc-body" id="fc-body">
+          <div class="fc-term" id="fc-term">用語名</div>
+          <div class="fc-hint">タップ（またはスペースキー）で意味・解説を表示</div>
+        </div>
+        <div style="font-size: 0.78rem; color: var(--text-muted);" id="fc-side-label">表面（キーワード）</div>
+      </div>
+    </div>
+
+    <div class="fc-action-row">
+      <button class="btn btn-review" onclick="markFlashcard(false)">△ まだ不安（要復習）</button>
+      <button class="btn btn-master" onclick="markFlashcard(true)">○ 覚えた！</button>
+    </div>
+
+    <div class="fc-nav-row">
+      <button class="btn btn-secondary" onclick="prevFlashcard()">← 前のカード</button>
+      <button class="btn btn-secondary" onclick="shuffleFlashcards()">シャッフル</button>
+      <button class="btn btn-secondary" onclick="nextFlashcard()">次のカード →</button>
+    </div>
+  </section>
+
+  <!-- ==================== 3. 直前まとめノート ==================== -->
+  <section id="view-notes" class="hidden">
+    <div class="panel">
+      <div class="notes-toolbar">
+        <input type="search" id="note-search" class="search-input" placeholder="用語やキーワードで検索（例：IPv6、著作権、DHCP、トップダウン...）" oninput="renderNotes()">
+        <button class="red-sheet-toggle" id="red-sheet-btn" onclick="toggleRedSheet()">
+          <span>📕 赤シート暗記モード：OFF</span>
+        </button>
+      </div>
+      <p style="font-size: 0.82rem; color: var(--text-sub); margin-bottom: 16px;">
+        ※赤シートモードON時は、ピンク色のマスク部分をタップ（PCではホバー）すると答えを一時表示できます。
+      </p>
+      <div id="notes-container"></div>
+    </div>
+  </section>
+</main>
+
+<!-- トースト通知 -->
+<div id="toast" class="toast">メッセージを保存しました</div>
+
+<!-- リセット確認モーダル -->
+<div id="reset-modal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 8px;">学習履歴をリセットしますか？</h3>
+    <p style="font-size: 0.9rem; color: var(--text-sub);">累計正答率、要復習リスト、暗記カードの習得状況がすべて初期状態に戻ります。</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeResetModal()">キャンセル</button>
+      <button class="btn btn-primary" style="background: var(--danger);" onclick="confirmReset()">リセットする</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==========================================
+// 1. 学習データセット（画像1〜4の全範囲を網羅）
+// ==========================================
+const UNIT_NAMES = {
+  "1": "1. 情報モラル・ハード・ファイル",
+  "2": "2. ネットワークの仕組みと活用",
+  "3": "3. 情報セキュリティの確保",
+  "4": "4. プレゼンテーション"
+};
+
+// 4択クイズ問題データ（計48問）
+const QUIZ_DATA = [
+  // --- 単元1：情報モラル・コンピュータシステムの構成（16問） ---
+  {
+    id: "q1_1", unit: "1",
+    q: "著作権侵害のうち、著作権者の告訴がなくても検察官が公訴を提起できる「非親告罪」となるのはどの行為か。",
+    options: [
+      "海賊版コミックをインターネット上で公開して公衆送信する行為",
+      "友人から借りた音楽CDを自分のスマートフォンにコピーする行為",
+      "有料で販売されている映画の海賊版DVDを有償で譲渡する行為",
+      "他人のイラストを無断で自分のSNSのアイコンに設定する行為"
+    ],
+    answer: 2,
+    exp: "著作権侵害は原則として著作権者の告訴が必要な「親告罪」ですが、有償著作物（映画・音楽・漫画など）の海賊版を有償で譲渡・公衆送信する行為などは「非親告罪」に該当します。",
+    point: "原則：親告罪 ／ 例外（有償著作物の海賊版を有償提供・公衆送信など）：非親告罪"
+  },
+  {
+    id: "q1_2", unit: "1",
+    q: "著作隣接権が認められている対象者の組み合わせとして、正しいものはどれか。",
+    options: [
+      "小説家、画家、作曲家、映画監督",
+      "実演家、レコード製作者、放送事業者、有線放送事業者",
+      "特許権者、実用新案権者、意匠権者、商標権者",
+      "システムエンジニア、プログラマ、ネットワーク管理者"
+    ],
+    answer: 1,
+    exp: "著作物を創作した人ではなく、著作物を公衆に伝達する重要な役割を果たしている「実演家（歌手・俳優など）・レコード製作者・放送事業者・有線放送事業者」には著作隣接権が与えられます。",
+    point: "著作隣接権の4対象＝実演家・レコード製作者・放送事業者・有線放送事業者"
+  },
+  {
+    id: "q1_3", unit: "1",
+    q: "産業財産権の4つの権利と、その保護対象の組み合わせとして正しいものはどれか。",
+    options: [
+      "特許権：物品の形状・模様・色彩などのデザイン",
+      "実用新案権：商品やサービスに使用するマーク（文字・図形・記号）",
+      "意匠権：物品の形状、構造または組み合わせに係る考案",
+      "特許権：自然法則を利用した技術的思想の創作のうち高度なもの"
+    ],
+    answer: 3,
+    exp: "特許権は「高度な発明」、実用新案権は「物品の形状・構造等の考案（小発明）」、意匠権は「デザイン」、商標権は「商品・サービスのマーク」を保護します。いずれも特許庁へ出願します。",
+    point: "存続期間（出願日から）：特許20年／実用新案10年／意匠25年／商標10年（更新可）"
+  },
+  {
+    id: "q1_4", unit: "1",
+    q: "個人情報保護法において、本人の人種、信条、社会的身分、病歴、犯罪の経歴など、不当な差別や偏見が生じないよう特に配慮を要する情報を何というか。",
+    options: [
+      "匿名加工情報",
+      "要配慮個人情報",
+      "仮名加工情報",
+      "特定個人情報"
+    ],
+    answer: 1,
+    exp: "人種・信条・病歴・犯罪歴などは「要配慮個人情報」と定められており、原則としてあらかじめ本人の同意を得なければ取得できず、オプトアウトによる第三者提供も認められません。",
+    point: "オプトアウト＝本人の求めに応じて第三者提供を停止することを条件に、同意なく提供できる仕組み（要配慮個人情報は対象外）"
+  },
+  {
+    id: "q1_5", unit: "1",
+    q: "CPUの動作タイミングを合わせる信号の速さを表す「クロック周波数」の単位として用いられるものはどれか。",
+    options: [
+      "bps（ビット毎秒）",
+      "MIPS（ミップス）",
+      "Hz（ヘルツ：GHzなど）",
+      "dpi（ドット毎インチ）"
+    ],
+    answer: 2,
+    exp: "クロック周波数は1秒間に発生するクロック信号の回数を示し、Hz（ヘルツ、現在は主にGHz）で表します。MIPSは1秒間に実行できる命令数を百万単位で表した処理速度の指標です。",
+    point: "クロック周波数：Hz（高いほど高速）／ MIPS：1秒間に何百万回の命令を実行できるか"
+  },
+  {
+    id: "q1_6", unit: "1",
+    q: "CPUとメインメモリ（主記憶装置）の処理速度の差を埋めるために、CPUの内部などに配置される高速な小容量メモリを何というか。",
+    options: [
+      "キャッシュメモリ",
+      "ディスクキャッシュ",
+      "仮想メモリ",
+      "フラッシュメモリ"
+    ],
+    answer: 0,
+    exp: "キャッシュメモリは、高速なCPUと比較的低速なメインメモリ（DRAM）の間で、頻繁にアクセスするデータを一時的に蓄えて処理速度を向上させる超高速メモリ（SRAM）です。",
+    point: "アクセス速度順（速→遅）：CPU ＞ キャッシュメモリ ＞ メインメモリ ＞ ディスクキャッシュ ＞ ハードディスク"
+  },
+  {
+    id: "q1_7", unit: "1",
+    q: "ハードディスクドライブ（HDD）の構造において、円盤（プラッタ）上の同心円状の記録領域を等分に分割した「最小の記録単位」を何というか。",
+    options: [
+      "シリンダ",
+      "トラック",
+      "セクタ",
+      "クラスタ"
+    ],
+    answer: 2,
+    exp: "同心円状の記録領域を「トラック」、トラックを放射状に等分した最小記録単位を「セクタ（通常512バイトまたは4KB）」、複数枚のディスクで上下同じ位置にあるトラックの集まりを「シリンダ」といいます。",
+    point: "同心円＝トラック ／ 最小分割単位＝セクタ ／ 上下同じトラックの集まり＝シリンダ"
+  },
+  {
+    id: "q1_8", unit: "1",
+    q: "光学ドライブで使用されるディスクの一般的な記憶容量（1層）の大小関係として正しいものはどれか。",
+    options: [
+      "CD（約700MB） ＜ DVD（約4.7GB） ＜ BD（約25GB）",
+      "DVD（約700MB） ＜ CD（約4.7GB） ＜ BD（約25GB）",
+      "CD（約4.7GB） ＜ BD（約25GB） ＜ DVD（約50GB）",
+      "BD（約700MB） ＜ DVD（約4.7GB） ＜ CD（約25GB）"
+    ],
+    answer: 0,
+    exp: "CDは約700MB（赤色レーザ780nm）、DVDは約4.7GB（赤色レーザ650nm）、BD（ブルーレイディスク）は約25GB（青紫色レーザ405nm）です。波長が短いほど高密度に記録できます。",
+    point: "CD：約700MB ／ DVD：約4.7GB ／ BD：約25GB（1層あたり）"
+  },
+  {
+    id: "q1_9", unit: "1",
+    q: "コンピュータシステムの性能評価において、「データの入力開始から処理結果の出力完了までにかかる総時間」を表す用語はどれか。",
+    options: [
+      "スループット",
+      "レスポンスタイム",
+      "ターンアラウンドタイム",
+      "シークタイム"
+    ],
+    answer: 2,
+    exp: "ターンアラウンドタイム（TAT）は「入力時間＋レスポンスタイム＋出力時間」の合計です。レスポンスタイムは入力終了から出力開始までの応答時間、スループットは単位時間あたりの処理量です。",
+    point: "ターンアラウンドタイム ＝ 入力時間 ＋ レスポンスタイム ＋ 出力時間"
+  },
+  {
+    id: "q1_10", unit: "1",
+    q: "文字コードの説明として、最も適切なものはどれか。",
+    options: [
+      "ASCIIコードは1文字を16ビットで表現し、世界中の文字を統一的に扱える。",
+      "Unicodeはアメリカの規格協会（ANSI）が定めた7ビットの文字コードである。",
+      "シフトJISコードは全角文字（漢字など）を2バイトで表現する日本語文字コードである。",
+      "JISコードは画像や音声を圧縮するための国際標準規格である。"
+    ],
+    answer: 2,
+    exp: "ASCIIコードは7ビット（128文字）の英数字記号コード、シフトJISは半角1バイト・全角2バイトの日本語文字コード、Unicodeは世界中の文字を統一的に扱う文字コードです。",
+    point: "ASCII：英数字7ビット ／ シフトJIS：全角2バイト ／ Unicode：世界中の文字を収録"
+  },
+  {
+    id: "q1_11", unit: "1",
+    q: "ファイル検索で用いるワイルドカードにおいて、「任意の1文字」を表す記号と「0文字以上の任意の文字列」を表す記号の組み合わせはどれか。",
+    options: [
+      "任意の1文字：*（アスタリスク）、0文字以上の文字列：?（クエスチョン）",
+      "任意の1文字：?（クエスチョン）、0文字以上の文字列：*（アスタリスク）",
+      "任意の1文字：#（シャープ）、0文字以上の文字列：%（パーセント）",
+      "任意の1文字：.（ドット）、0文字以上の文字列：/（スラッシュ）"
+    ],
+    answer: 1,
+    exp: "ワイルドカードでは「?」が任意の1文字、「*」が0文字以上の任意の文字列を表します。例えば「test?.txt」はtest1.txtには一致しますがtest10.txtには一致しません。",
+    point: "「?」＝任意の1文字 ／ 「*」＝0文字以上の任意の文字列"
+  },
+  {
+    id: "q1_12", unit: "1",
+    q: "静止画ファイル形式のうち、最大256色までしか扱えないが、アニメーションや背景の透過が可能でファイルサイズが小さい形式はどれか。",
+    options: [
+      "BMP（ビットマップ）",
+      "JPEG（ジェイペグ）",
+      "GIF（ジフ）",
+      "RAW（ロウ）"
+    ],
+    answer: 2,
+    exp: "GIFは256色制限がありますが、単純なイラスト・ロゴ・アニメーション・透過処理に向いています。JPEGはフルカラー（約1,677万色）で写真向き、PNGはフルカラーかつ透過対応です。",
+    point: "JPEG：写真向き・非可逆 ／ GIF：256色・アニメ可 ／ PNG：フルカラー・可逆・透過可"
+  },
+  {
+    id: "q1_13", unit: "1",
+    q: "電子楽器（シンセサイザなど）の演奏データを記録するための規格で、音の長さ・音程・音色などの制御情報を記録する音声ファイル形式はどれか。",
+    options: [
+      "WAV",
+      "MP3",
+      "MIDI",
+      "AVI"
+    ],
+    answer: 2,
+    exp: "MIDIは音声波形そのものではなく「演奏情報（楽譜データのような制御信号）」を記録するため、ファイルサイズが極めて小さいのが特徴です。WAVは無圧縮音声、MP3は圧縮音声です。",
+    point: "WAV：無圧縮で高音質・大容量 ／ MP3：圧縮音声 ／ MIDI：電子楽器の演奏制御データ"
+  },
+  {
+    id: "q1_14", unit: "1",
+    q: "データをいくつかの項目に分け、区切り文字「,（カンマ）」を付けて並べたテキスト形式の文書ファイルはどれか。",
+    options: [
+      "PDF",
+      "CSV",
+      "HTML",
+      "MP4"
+    ],
+    answer: 1,
+    exp: "CSV（Comma Separated Values）は値をカンマで区切ったテキスト形式で、表計算ソフトやデータベースソフト間でデータをやり取りする際によく使われます。",
+    point: "CSV＝カンマ区切りテキスト ／ PDF＝環境に依存せずレイアウト通りに閲覧できる電子文書"
+  },
+  {
+    id: "q1_15", unit: "1",
+    q: "ディレクトリ（フォルダ）構造の頂点にある最上位の階層を何というか。",
+    options: [
+      "サブディレクトリ",
+      "カレントディレクトリ",
+      "ルートディレクトリ",
+      "ホームディレクトリ"
+    ],
+    answer: 2,
+    exp: "階層構造（ツリー構造）の頂点にある最上位ディレクトリを「ルートディレクトリ（Windowsでは C:\\ など）」、その下に作られるディレクトリを「サブディレクトリ」といいます。",
+    point: "最上位＝ルートディレクトリ ／ 下位の階層＝サブディレクトリ"
+  },
+  {
+    id: "q1_16", unit: "1",
+    q: "国際標準化機構を表す略称として正しいものはどれか。",
+    options: [
+      "JIS",
+      "ANSI",
+      "ISO",
+      "IEEE"
+    ],
+    answer: 2,
+    exp: "ISOは国際標準化機構、ANSIは米国国家規格協会、JISは日本産業規格です。",
+    point: "ISO＝国際標準 ／ ANSI＝米国規格 ／ JIS＝日本産業規格"
+  },
+
+  // --- 単元2：情報通信ネットワークの仕組みと構成・活用（14問） ---
+  {
+    id: "q2_1", unit: "2",
+    q: "通信回線の伝送速度が 100Mbps で、伝送効率が 80% の回線を使って 40MB（メガバイト）のデータを送信するとき、かかる時間は何秒か。（1MB＝8Mビットとする）",
+    options: [
+      "0.4秒",
+      "3.2秒",
+      "4.0秒",
+      "5.0秒"
+    ],
+    answer: 2,
+    exp: "実効伝送速度 ＝ 100Mbps × 0.8 ＝ 80Mbps。データ量 ＝ 40MB × 8 ＝ 320Mビット。転送時間 ＝ 320Mビット ÷ 80Mbps ＝ 4.0秒となります。",
+    point: "転送時間（秒）＝ データ量（bit） ÷ 実効伝送速度（bps） ※バイトを8倍してビットに直す！"
+  },
+  {
+    id: "q2_2", unit: "2",
+    q: "IPアドレスに関する記述として、誤っているものはどれか。",
+    options: [
+      "IPv4は32ビット、IPv6は128ビットの数値で表現される。",
+      "IPアドレスは「ネットワーク部」と「ホスト部」の2つの部分で構成される。",
+      "プライベートIPアドレスは、インターネット上で世界中の機器と直接通信するために一意に割り当てられる。",
+      "サブネットマスクは、IPアドレスのどこまでがネットワーク部かを識別するために使われる。"
+    ],
+    answer: 2,
+    exp: "インターネット上で一意に割り当てられるのは「グローバルIPアドレス」です。プライベートIPアドレスは家庭や学校などのLAN内部で自由に割り当てられるアドレスです。",
+    point: "グローバルIP＝インターネット用（重複不可）／ プライベートIP＝LAN内部用"
+  },
+  {
+    id: "q2_3", unit: "2",
+    q: "IPアドレスが「192.168.10.25」、サブネットマスクが「255.255.255.0」であるコンピュータのネットワークアドレスはどれか。",
+    options: [
+      "192.168.0.0",
+      "192.168.10.0",
+      "192.168.10.255",
+      "255.255.255.25"
+    ],
+    answer: 1,
+    exp: "IPアドレスとサブネットマスクのAND演算（論理積）を行うとネットワークアドレスが求まります。255の部分はそのまま残り、0の部分は0になるため「192.168.10.0」になります。",
+    point: "IPアドレス AND サブネットマスク ＝ ネットワークアドレス"
+  },
+  {
+    id: "q2_4", unit: "2",
+    q: "ネットワーク機器（LANカードなど）に製造時に割り当てられる、世界に1つだけの固有の物理アドレスを何というか。",
+    options: [
+      "IPアドレス",
+      "MACアドレス",
+      "ブロードキャストアドレス",
+      "URL"
+    ],
+    answer: 1,
+    exp: "MACアドレスはネットワーク機器のハードウェア固有の識別番号（48ビット）です。DHCPはネットワーク接続時にIPアドレスなどを自動割り当てするプロトコルです。",
+    point: "MACアドレス＝機器固有の物理アドレス ／ DHCP＝IPアドレス自動割り当て"
+  },
+  {
+    id: "q2_5", unit: "2",
+    q: "電子メールの送受信に関わるプロトコルの組み合わせとして、正しいものはどれか。",
+    options: [
+      "送信：HTTP ／ 受信：FTP",
+      "送信：POP3 ／ 受信：SMTP",
+      "送信：SMTP ／ 受信：POP3 または IMAP4",
+      "送信：IMAP4 ／ 受信：DHCP"
+    ],
+    answer: 2,
+    exp: "メール送信にはSMTP、メール受信にはPOP3（端末にダウンロード）またはIMAP4（サーバ上で管理）が使われます。FTPはファイル転送、HTTPはWebページ閲覧用です。",
+    point: "SMTP＝メール送信 ／ POP3・IMAP4＝メール受信 ／ FTP＝ファイル転送"
+  },
+  {
+    id: "q2_6", unit: "2",
+    q: "Webサイト閲覧時に、訪問履歴やログイン状態などの情報を利用者のブラウザ（端末）側へ保存する小さなテキストファイルを何というか。",
+    options: [
+      "Cookie（クッキー）",
+      "XML",
+      "XHTML",
+      "キャッシュ"
+    ],
+    answer: 0,
+    exp: "CookieはWebサーバからブラウザに送信され保存される小さなデータで、ログイン状態の維持やショッピングカートの中身の保持などに利用されます。",
+    point: "Cookie＝ブラウザ側に保存されるユーザー情報・履歴データ"
+  },
+  {
+    id: "q2_7", unit: "2",
+    q: "ネットワーク同士を相互接続し、受信したデータの宛先IPアドレスを見て最適な経路を選択（ルーティング）して転送する機器はどれか。",
+    options: [
+      "リピータハブ",
+      "ルータ",
+      "プリントサーバ",
+      "モデム"
+    ],
+    answer: 1,
+    exp: "ルータは異なるネットワーク間を接続し、IPアドレスをもとに最適な通信経路を選択（ルーティング）する機器です。スイッチングハブはMACアドレスを見て宛先ポートにのみデータを送ります。",
+    point: "スイッチングハブ＝MACアドレスで宛先限定転送 ／ ルータ＝IPアドレスで最適経路選択"
+  },
+  {
+    id: "q2_8", unit: "2",
+    q: "組織内のLANとインターネットの境界に設置され、内部のコンピュータの代理（中継）として外部と通信を行うことで、セキュリティ向上やキャッシュによる高速化を図るサーバはどれか。",
+    options: [
+      "ファイルサーバ",
+      "プロキシサーバ",
+      "DNSサーバ",
+      "DHCPサーバ"
+    ],
+    answer: 1,
+    exp: "プロキシ（Proxy＝代理）サーバは、クライアントの代理として外部Webサーバにアクセスし、アクセス制限やデータの一時保存（キャッシュ）を行います。",
+    point: "プロキシサーバ＝代理サーバ（中継・アクセス制限・キャッシュ高速化）"
+  },
+  {
+    id: "q2_9", unit: "2",
+    q: "LANに直接接続して使用する専用ストレージ機器で、複数のユーザでファイル共有ができる装置を何というか。",
+    options: [
+      "NAS（Network Attached Storage）",
+      "SSID",
+      "ESSID",
+      "HUB"
+    ],
+    answer: 0,
+    exp: "NASはネットワーク（LAN）に直接接続するハードディスク等の記憶装置で、ファイルサーバのように複数端末からアクセスできます。",
+    point: "NAS＝LANに直接つなぐ共有ストレージ ／ オンラインストレージ＝ネット上の保存領域"
+  },
+  {
+    id: "q2_10", unit: "2",
+    q: "データが発生するたびに即座に処理を行う「リアルタイム処理」が適しているシステムはどれか。",
+    options: [
+      "社員の1か月分の勤務時間を取りまとめた給与計算",
+      "電車の座席予約や銀行のATM（オンラインバンキング）",
+      "月末に一括で行う電気・水道料金の請求書発行",
+      "年度末に行う全校生徒の成績集計"
+    ],
+    answer: 1,
+    exp: "座席予約や銀行ATMなど、即時の応答や整合性が求められる処理は「リアルタイム処理（オンライントランザクション処理）」、一定期間まとめて一括処理するのは「バッチ処理」です。",
+    point: "バッチ処理＝一定量ためて一括処理 ／ リアルタイム処理＝発生時に即座に処理"
+  },
+  {
+    id: "q2_11", unit: "2",
+    q: "システムの信頼性を高める構成モデルのうち、同じ処理を行う2系統のシステムを並列に稼働させ、結果を照合しながら動作し、片方が故障しても処理を続行できる構成はどれか。",
+    options: [
+      "シンプレックスシステム",
+      "デュアルシステム",
+      "デュプレックスシステム",
+      "集中処理システム"
+    ],
+    answer: 1,
+    exp: "デュアルシステムは2系統が同時に同じ処理を行い結果を照合します。デュプレックスシステムは主系と従系（待機系）に分かれ、主系故障時に従系へ切り替えます。",
+    point: "デュアル＝2系統同時稼働・結果照合 ／ デュプレックス＝主系＋待機系（故障時切替）"
+  },
+  {
+    id: "q2_12", unit: "2",
+    q: "データの圧縮方式において、圧縮したデータを展開（解凍）すると、元のデータと完全に同じ状態に復元できる方式はどれか。また、その代表的な形式はどれか。",
+    options: [
+      "非可逆圧縮（JPEG、MP3など）",
+      "可逆圧縮（ZIP、PNGなど）",
+      "不可逆圧縮（MPEG、AVIなど）",
+      "固定長圧縮（BMP、WAVなど）"
+    ],
+    answer: 1,
+    exp: "元のデータに完全復元できるのが「可逆圧縮」（プログラムや文書向けのZIP、画像のPNGなど）、人間の感覚で気づきにくい部分を間引いて高圧縮するのが「非可逆圧縮」（JPEG、MP3、MPEGなど）です。",
+    point: "可逆圧縮＝完全復元可（ZIP・PNG） ／ 非可逆圧縮＝完全復元不可だが高圧縮（JPEG・MP3）"
+  },
+  {
+    id: "q2_13", unit: "2",
+    q: "無線LANにおいて、アクセスポイントと端末を接続するために設定するネットワーク識別名（最大32文字の英数字）を何というか。",
+    options: [
+      "SSID（ESSID）",
+      "SMTP",
+      "HTML",
+      "TCP/IP"
+    ],
+    answer: 0,
+    exp: "SSID（または拡張版のESSID）は無線LANアクセスポイントを識別するための名前で、混信を防ぐために設定します。",
+    point: "SSID（ESSID）＝無線LANアクセスポイントの識別名"
+  },
+  {
+    id: "q2_14", unit: "2",
+    q: "組織内の情報共有やコミュニケーション効率化のために活用され、スケジュール管理、掲示板、電子会議室などの機能を備えたソフトウェアを何というか。",
+    options: [
+      "グループウェア",
+      "ファイル共有ソフトウェア",
+      "ストリーミングソフト",
+      "ファームウェア"
+    ],
+    answer: 0,
+    exp: "グループウェアはスケジュール共有、電子掲示板、ワークフロー、施設予約などを統合し、組織内の共同作業を支援するソフトウェアです。",
+    point: "グループウェア＝スケジュール管理・掲示板・施設予約などを備えた情報共有ソフト"
+  },
+
+  // --- 単元3：情報セキュリティの確保と活用（10問） ---
+  {
+    id: "q3_1", unit: "3",
+    q: "情報セキュリティの3大要素（CIA）に含まれる「完全性（Integrity）」の説明として正しいものはどれか。",
+    options: [
+      "認められた人だけが情報にアクセスできるようにすること",
+      "情報が破壊・改ざん・消去されず、正確で最新な状態に保たれていること",
+      "必要なときにいつでもシステムや情報にアクセスして利用できること",
+      "通信相手がなりすましではなく本人であることを証明できること"
+    ],
+    answer: 1,
+    exp: "機密性（Confidentiality）はアクセス制限、完全性（Integrity）は改ざん・破壊の防止、可用性（Availability）は必要なときに使える状態を維持することを指します。",
+    point: "3大要素：機密性（漏えい防止）・完全性（改ざん防止）・可用性（いつでも使える）"
+  },
+  {
+    id: "q3_2", unit: "3",
+    q: "利用者のコンピュータ内のファイルを勝手に暗号化して使用不能にし、元に戻すことと引き換えに金銭（身代金）を要求するマルウェアはどれか。",
+    options: [
+      "スパイウェア",
+      "ランサムウェア",
+      "キーロガー",
+      "ワーム"
+    ],
+    answer: 1,
+    exp: "ランサムウェア（Ransom＝身代金）は端末のデータを暗号化したり画面をロックしたりして金銭を要求します。スパイウェアは個人情報等を密かに収集し外部へ送信するソフトです。",
+    point: "ランサムウェア＝暗号化＋身代金要求 ／ スパイウェア＝情報収集 ／ ワーム＝自己増殖"
+  },
+  {
+    id: "q3_3", unit: "3",
+    q: "実在する銀行や通販サイトなどを装った偽のメールを送りつけ、本物そっくりの偽サイトへ誘導してID・パスワードやクレジットカード番号を盗み取る手口を何というか。",
+    options: [
+      "フィッシング",
+      "ソーシャルエンジニアリング",
+      "DoS攻撃",
+      "SQLインジェクション"
+    ],
+    answer: 0,
+    exp: "フィッシング（Phishing）は偽メールと偽Webサイトを使って認証情報や個人情報を詐取する手口です。ソーシャルエンジニアリングは肩越しに覗き見るなど人間の心理や不注意を突く手口です。",
+    point: "フィッシング＝偽メール＋偽サイトで詐取 ／ DoS攻撃＝大量データ送信でサーバをダウンさせる"
+  },
+  {
+    id: "q3_4", unit: "3",
+    q: "複数のコンピュータ（踏み台）から標的のサーバへ一斉に大量のデータを送りつけ、サービスを停止状態に追い込む攻撃を何というか。",
+    options: [
+      "DDoS攻撃（分散サービス妨害攻撃）",
+      "クロスサイトスクリプティング",
+      "トロイの木馬",
+      "ブルートフォース攻撃"
+    ],
+    answer: 0,
+    exp: "1台の端末からの攻撃がDoS攻撃、多数の端末（ボットネットなど）から一斉に分散して攻撃するのがDDoS攻撃（Distributed DoS）です。",
+    point: "DoS＝1対1のサービス妨害 ／ DDoS＝多数対1の分散サービス妨害"
+  },
+  {
+    id: "q3_5", unit: "3",
+    q: "公衆インターネット上に暗号化された仮想の専用回線を構築し、拠点間で安全な通信を行う技術を何というか。",
+    options: [
+      "DMZ（非武装地帯）",
+      "VPN（Virtual Private Network）",
+      "SSL/TLS",
+      "ファイアウォール"
+    ],
+    answer: 1,
+    exp: "VPNはインターネット上に仮想的な専用線（トンネル）を作り、データを暗号化してやり取りする技術です。本社と支社間の通信やテレワークなどで活用されます。",
+    point: "VPN＝公衆回線上に作る仮想専用線 ／ DMZ＝外部公開サーバを置く緩衝地帯"
+  },
+  {
+    id: "q3_6", unit: "3",
+    q: "外部インターネットと内部LANのどちらからも隔離された中間ネットワーク領域で、外部に公開するWebサーバやメールサーバなどを設置する場所を何というか。",
+    options: [
+      "DMZ（非武装地帯）",
+      "LAN",
+      "プロキシ",
+      "アクセスログ"
+    ],
+    answer: 0,
+    exp: "DMZ（DeMilitarized Zone：非武装地帯）に公開サーバを配置することで、万が一公開サーバが乗っ取られても、内部ネットワーク（社内LAN）へ直接侵入される被害を防ぎます。",
+    point: "DMZ＝外部公開サーバを置く隔離領域（内部LANを守るため）"
+  },
+  {
+    id: "q3_7", unit: "3",
+    q: "バイオメトリクス認証（生体認証）において、本人であるにもかかわらず誤って認証を拒否してしまう確率を何というか。",
+    options: [
+      "他人受入率",
+      "本人拒否率",
+      "エラー率",
+      "暗号化率"
+    ],
+    answer: 1,
+    exp: "本人拒否率は「本人なのに拒否される確率」、他人受入率は「他人なのに誤って受け入れてしまう確率」です。この2つはトレードオフの関係にあります。",
+    point: "本人拒否率＝本人を弾く確率 ／ 他人受入率＝他人を通す確率（セキュリティ上より危険）"
+  },
+  {
+    id: "q3_8", unit: "3",
+    q: "認証の3要素である「知識情報（パスワード等）」「所持情報（ICカード・スマホ等）」「生体情報（指紋・顔等）」のうち、異なる2種類以上の要素を組み合わせて認証することを何というか。",
+    options: [
+      "二段階認証",
+      "二要素認証（多要素認証）",
+      "ワンタイムパスワード",
+      "シングルサインオン"
+    ],
+    answer: 1,
+    exp: "「パスワード（知識）」＋「指紋（生体）」のように異なる種類の要素を組み合わせるのが「二要素認証（多要素認証）」です。同じ種類の要素（パスワード＋秘密の質問など）を2回行うのは二段階認証です。",
+    point: "二要素認証＝異なる2種類の要素（知識・所持・生体）を組み合わせる"
+  },
+  {
+    id: "q3_9", unit: "3",
+    q: "公開鍵暗号方式を用いて、通信文が「間違いなく送信者本人が作成したものであること（なりすまし防止）」と「途中で改ざんされていないこと」を証明する技術はどれか。",
+    options: [
+      "ディジタル署名（電子署名）",
+      "セッション鍵方式",
+      "共通鍵暗号方式",
+      "アクセス制御"
+    ],
+    answer: 0,
+    exp: "ディジタル署名では、送信者が「自分の秘密鍵」で署名を作成し、受信者が「送信者の公開鍵」で検証することで、本人確認と改ざん検知を行います。",
+    point: "暗号化＝受信者の公開鍵で暗号化 ／ ディジタル署名＝送信者の秘密鍵で署名"
+  },
+  {
+    id: "q3_10", unit: "3",
+    q: "公開鍵が確かにその本人のものであることを保証する「ディジタル証明書」を発行する信頼された第三者機関を何というか。",
+    options: [
+      "認証局（CA：Certificate Authority）",
+      "プロバイダ（ISP）",
+      "特許庁",
+      "監視局"
+    ],
+    answer: 0,
+    exp: "認証局（CA）は公開鍵の正当性を証明するディジタル証明書を発行・管理し、公開鍵のすり替えによるなりすましを防ぎます。",
+    point: "認証局（CA）＝ディジタル証明書を発行し、公開鍵の正当性を保証する機関"
+  },
+
+  // --- 単元4：プレゼンテーション（8問） ---
+  {
+    id: "q4_1", unit: "4",
+    q: "プレゼンテーションを構成する「3つの基本要素」の組み合わせとして正しいものはどれか。",
+    options: [
+      "序論・本論・結論",
+      "聞き手・目的・内容",
+      "共感・理解・行動",
+      "課題・原因・解決策"
+    ],
+    answer: 1,
+    exp: "プレゼンテーションの3要素は「聞き手」「目的」「内容」です。聞き手に「共感・理解・行動」を起こしてもらうことがゴールとなります。",
+    point: "プレゼンの3要素＝聞き手・目的・内容 ／ 聞き手の反応＝共感・理解・行動"
+  },
+  {
+    id: "q4_2", unit: "4",
+    q: "言葉以外の表情、視線、姿勢、ジェスチャーなどによって相手に情報を伝えるコミュニケーション手段を何というか。",
+    options: [
+      "バーバルコミュニケーション",
+      "ノンバーバルコミュニケーション（非言語コミュニケーション）",
+      "ビジュアルハンド",
+      "トップダウンコミュニケーション"
+    ],
+    answer: 1,
+    exp: "言葉以外の手段による伝達を「ノンバーバルコミュニケーション」といいます。特にアイコンタクトや、手や指を使って形や大きさを表現する「ビジュアルハンド」が効果的です。",
+    point: "ノンバーバル＝表情・視線・身振り ／ ビジュアルハンド＝手や指で形・大きさ・数字を表す手法"
+  },
+  {
+    id: "q4_3", unit: "4",
+    q: "大人数の聴衆に対してアイコンタクトを行う際、会場全体をまんべんなく見渡すための基本的な視線の動かし方として紹介されているものはどれか。",
+    options: [
+      "O字移動やX字移動",
+      "S字移動やZ字移動",
+      "L字移動やT字移動",
+      "V字移動やW字移動"
+    ],
+    answer: 1,
+    exp: "大人数の会場では、特定の1人だけを見るのではなく「S字移動」や「Z字移動」のように視線を動かし、会場全体に目を配ることが大切です。",
+    point: "大人数へのアイコンタクト＝S字移動・Z字移動"
+  },
+  {
+    id: "q4_4", unit: "4",
+    q: "話しの構成の代表的な三段階構成（序論・本論・結論）において、「結論」の役割として最も適切なものはどれか。",
+    options: [
+      "プレゼンの趣旨やねらいを明らかにし、身近な話題で聞き手の心をつかむ。",
+      "主張の根拠や裏付け、具体的な事例を盛り込んで論理的に説明する。",
+      "論じた内容を最終的に意見としてまとめ、メリットや一番伝えたい内容を繰り返して印象づける。",
+      "聞き手からの質疑応答を受け付け、新しいテーマを提案する。"
+    ],
+    answer: 2,
+    exp: "序論＝導入・興味喚起、本論＝核心・根拠や具体例の説明、結論＝全体のまとめ・行動喚起や印象づけ、という役割分担になっています。",
+    point: "序論（導入・つかみ）→ 本論（根拠・具体例）→ 結論（まとめ・印象づけ）"
+  },
+  {
+    id: "q4_5", unit: "4",
+    q: "内容の構成手順のうち、「先に結論を述べ、その主張の根拠となる情報を順番に説明していく方法」はどれか。",
+    options: [
+      "ボトムアップ方式",
+      "トップダウン方式",
+      "スパイラル方式",
+      "シーケンシャル方式"
+    ],
+    answer: 1,
+    exp: "「結論→根拠」の順に伝えるのがトップダウン方式（時間が限られているビジネス場面などで要点が伝わりやすい）、「根拠→結論」の順に積み上げるのがボトムアップ方式です。",
+    point: "トップダウン＝結論が先（要点明確）／ ボトムアップ＝結論が最後（納得感が高いが時間配分に注意）"
+  },
+  {
+    id: "q4_6", unit: "4",
+    q: "目的によるプレゼンテーションの分類のうち、新商品発表会や企画提案などで「導入（心をつかむ）→提案（メリットを伝える）→行動喚起（何をしてほしいか）」の順で構成するものはどれか。",
+    options: [
+      "報告型",
+      "解説型",
+      "説得型",
+      "発表型"
+    ],
+    answer: 2,
+    exp: "報告型は「課題→原因→解決策→効果」、解説型はセミナー等で根拠や未来像を提示、説得型は商品販売や企画提案で相手に行動を促す構成をとります。",
+    point: "報告型（課題→原因→解決策）／ 解説型（セミナー等）／ 説得型（企画提案・行動喚起）"
+  },
+  {
+    id: "q4_7", unit: "4",
+    q: "複数の発表者（プレゼンター）が、依頼主や顧客を相手に順番に発表を行い、聞き手が最もよい提案を選択し決定する形式を何というか。",
+    options: [
+      "面談形式",
+      "講演形式",
+      "コンペティション形式",
+      "シンポジウム形式"
+    ],
+    answer: 2,
+    exp: "コンペティション形式（コンペ）は複数の提案者が競い合い、顧客が最良の案を採用する形式です。面談形式は1対1〜2程度の少人数、講演形式は多数の聞き手への一斉情報提供です。",
+    point: "面談形式（少人数・商談）／ 講演形式（大人数・発表会）／ コンペティション形式（複数者が提案を競う）"
+  },
+  {
+    id: "q4_8", unit: "4",
+    q: "プレゼンテーションの支援ツールのうち、手元の立体物や印刷された資料などをカメラで撮影し、そのままスクリーンに拡大投影できる装置はどれか。",
+    options: [
+      "レーザポインタ",
+      "書画カメラ（実物投影機）",
+      "プレゼンテーションマウス",
+      "ポインタ（指示棒）"
+    ],
+    answer: 1,
+    exp: "書画カメラは紙の資料や立体サンプルなどをリアルタイムに映し出してスクリーンへ投影できる機器です。プレゼンテーションマウスは離れた場所からスライド操作ができる機器です。",
+    point: "書画カメラ＝手元の資料や実物を拡大投影 ／ プレゼンテーションマウス＝遠隔でスライド操作"
+  }
+];
+
+// 一問一答・まとめノート兼用データ（全56項目）
+const TERMS_DATA = [
+  // 単元1
+  { id: "t1", unit: "1", cat: "1-1. 著作権・産業財産権・個人情報", term: "親告罪と非親告罪", def: "著作権侵害は原則として著作権者の告訴が必要な「親告罪」だが、有償著作物の海賊版を有償で提供・公衆送信する行為などは「非親告罪」となる。" },
+  { id: "t2", unit: "1", cat: "1-1. 著作権・産業財産権・個人情報", term: "著作隣接権", def: "著作物を公衆に伝達する役割を果たす「実演家・レコード製作者・放送事業者・有線放送事業者」に与えられる権利。" },
+  { id: "t3", unit: "1", cat: "1-1. 著作権・産業財産権・個人情報", term: "産業財産権（4種類）", def: "特許権（高度な発明・20年）、実用新案権（物品の形状等の考案・10年）、意匠権（デザイン・25年）、商標権（商品等のマーク・10年更新可）。すべて特許庁へ出願。" },
+  { id: "t4", unit: "1", cat: "1-1. 著作権・産業財産権・個人情報", term: "要配慮個人情報", def: "人種、信条、病歴、犯罪歴など不当な差別が生じないよう配慮を要する個人情報。原則として本人の事前同意が必要で、オプトアウトによる第三者提供は不可。" },
+  { id: "t5", unit: "1", cat: "1-2. CPU・メモリ・記憶装置", term: "クロック周波数 と MIPS", def: "クロック周波数（Hz）はCPUの動作タイミング信号の速さ。MIPSは1秒間に何百万回の命令を実行できるかを表す処理速度の単位。" },
+  { id: "t6", unit: "1", cat: "1-2. CPU・メモリ・記憶装置", term: "キャッシュメモリ", def: "CPUとメインメモリ（DRAM）の速度差を埋めるため、頻繁に使うデータを一時保存する超高速メモリ（SRAM）。" },
+  { id: "t7", unit: "1", cat: "1-2. CPU・メモリ・記憶装置", term: "トラック・セクタ・シリンダ", def: "HDDの円盤上の同心円が「トラック」、それを等分した最小記録単位が「セクタ」、複数円盤の同じ位置のトラック群が「シリンダ」。" },
+  { id: "t8", unit: "1", cat: "1-2. CPU・メモリ・記憶装置", term: "光学ドライブの記憶容量", def: "CDは約700MB（赤色レーザ780nm）、DVDは約4.7GB（赤色レーザ650nm）、BDは約25GB（青紫色レーザ405nm）。波長が短いほど大容量。" },
+  { id: "t9", unit: "1", cat: "1-3. 性能評価・文字コード・ファイル", term: "ターンアラウンドタイム", def: "システムにデータを入力し始めてから結果の出力が完了するまでの総時間。「入力時間＋レスポンスタイム＋出力時間」で求められる。" },
+  { id: "t10", unit: "1", cat: "1-3. 性能評価・文字コード・ファイル", term: "スループット と レスポンスタイム", def: "スループットは単位時間あたりの処理量。レスポンスタイムは入力終了から応答開始までの待ち時間。" },
+  { id: "t11", unit: "1", cat: "1-3. 性能評価・文字コード・ファイル", term: "標準化団体（ISO・ANSI・JIS）", def: "ISOは国際標準化機構、ANSIは米国国家規格協会、JISは日本産業規格。" },
+  { id: "t12", unit: "1", cat: "1-3. 性能評価・文字コード・ファイル", term: "文字コード（ASCII・シフトJIS・Unicode）", def: "ASCIIは英数字記号を7ビットで表現。シフトJISは全角文字を2バイトで表現。Unicodeは世界中の文字を統一的に扱う文字コード。" },
+  { id: "t13", unit: "1", cat: "1-3. 性能評価・文字コード・ファイル", term: "ルートディレクトリ と ワイルドカード", def: "階層の最上位が「ルートディレクトリ」、その下が「サブディレクトリ」。ファイル検索の「?」は任意の1文字、「*」は0文字以上の任意の文字列を表す。" },
+  { id: "t14", unit: "1", cat: "1-3. 性能評価・文字コード・ファイル", term: "静止画ファイル形式", def: "BMP（無圧縮・大容量）、JPEG（写真向き・非可逆圧縮）、GIF（256色・アニメ・透過可）、PNG（フルカラー・可逆圧縮・透過可）。" },
+  { id: "t15", unit: "1", cat: "1-3. 性能評価・文字コード・ファイル", term: "音声・動画・文書ファイル形式", def: "音声：WAV（無圧縮）、MP3（圧縮）、MIDI（演奏データ）。動画：AVI、MP4。文書：CSV（カンマ区切りテキスト）、PDF（環境非依存の電子文書）。" },
+
+  // 単元2
+  { id: "t16", unit: "2", cat: "2-1. 通信基礎とネットワークアドレス", term: "パケット と 伝送時間計算", def: "パケットは分割された小さなデータ単位。転送時間（秒）＝「データ量（bit）÷ 実効伝送速度（bps）」で計算する（1バイト＝8ビット）。" },
+  { id: "t17", unit: "2", cat: "2-1. 通信基礎とネットワークアドレス", term: "IPアドレス（IPv4・IPv6）", def: "ネットワーク上の機器を識別する番号。IPv4は32ビット、IPv6は128ビットで表現され、「ネットワーク部」と「ホスト部」で構成される。" },
+  { id: "t18", unit: "2", cat: "2-1. 通信基礎とネットワークアドレス", term: "グローバルIP と プライベートIP", def: "グローバルIPはインターネット上で重複なく割り当てられるアドレス。プライベートIPはLAN内部で自由に割り当てられるアドレス。" },
+  { id: "t19", unit: "2", cat: "2-1. 通信基礎とネットワークアドレス", term: "サブネットマスク と ブロードキャスト", def: "サブネットマスクはIPアドレスのネットワーク部を識別する値（AND演算でネットワークアドレスを抽出）。ブロードキャストアドレスは同一ネットワーク内全機器への一斉送信先。" },
+  { id: "t20", unit: "2", cat: "2-1. 通信基礎とネットワークアドレス", term: "MACアドレス と DHCP", def: "MACアドレスはネットワーク機器固有の物理アドレス（48ビット）。DHCPは接続時にIPアドレス等を自動割り当てするプロトコル。" },
+  { id: "t21", unit: "2", cat: "2-2. プロトコルとWeb技術", term: "TCP/IP と HTTP / HTTPS", def: "TCP/IPはインターネット標準プロトコル群。HTTPはWebページ送受信、HTTPSはSSL/TLSで暗号化した安全なWeb通信プロトコル。" },
+  { id: "t22", unit: "2", cat: "2-2. プロトコルとWeb技術", term: "FTP・SMTP・POP3・IMAP4", def: "FTPはファイル転送、SMTPはメール送信、POP3はメール受信（端末保存）、IMAP4はメール受信（サーバ上管理）のプロトコル。" },
+  { id: "t23", unit: "2", cat: "2-2. プロトコルとWeb技術", term: "HTML・XML・Cookie", def: "HTMLはWebページ記述言語、XMLはタグを独自定義できるデータ記述言語。Cookieはログイン情報等をブラウザ側に保存する小さなファイル。" },
+  { id: "t24", unit: "2", cat: "2-3. ネットワーク機器とサーバ", term: "スイッチングハブ と ルータ", def: "スイッチングハブはMACアドレスを見て宛先ポートのみに送信。ルータは異なるネットワークを接続し、IPアドレスを見て最適経路を選択（ルーティング）する。" },
+  { id: "t25", unit: "2", cat: "2-3. ネットワーク機器とサーバ", term: "プロキシサーバ と アクセスポイント", def: "プロキシサーバは内部端末の代理として外部と通信し、セキュリティ向上やキャッシュ高速化を行う。アクセスポイント（SSID設定）は無線LANと有線LANを接続する機器。" },
+  { id: "t26", unit: "2", cat: "2-3. ネットワーク機器とサーバ", term: "NAS と オンラインストレージ", def: "NASはLANに直接接続してファイル共有する専用ストレージ。オンラインストレージはインターネット上の保存領域を借りるサービス。" },
+  { id: "t27", unit: "2", cat: "2-4. 処理形態・構成モデル・圧縮", term: "バッチ処理 と リアルタイム処理", def: "バッチ処理は一定期間・一定量ためて一括処理（給与計算など）。リアルタイム処理はデータ発生時に即座に処理（座席予約・ATMなど）。" },
+  { id: "t28", unit: "2", cat: "2-4. 処理形態・構成モデル・圧縮", term: "デュアル と デュプレックス", def: "デュアルシステムは2系統が同時に同じ処理をして結果を照合する高信頼構成。デュプレックスシステムは主系と待機系に分かれ、故障時に切り替える構成。" },
+  { id: "t29", unit: "2", cat: "2-4. 処理形態・構成モデル・圧縮", term: "可逆圧縮 と 非可逆圧縮", def: "可逆圧縮は元のデータに完全復元可能（ZIP、PNGなど）。非可逆圧縮は完全復元できないが高い圧縮率が得られる（JPEG、MP3、MPEGなど）。" },
+
+  // 単元3
+  { id: "t30", unit: "3", cat: "3-1. セキュリティの3大要素と脅威", term: "情報セキュリティの3大要素（CIA）", def: "機密性（認められた人だけアクセス可）、完全性（改ざん・破壊されず正確）、可用性（必要なときにいつでも使える）の3つ。" },
+  { id: "t31", unit: "3", cat: "3-1. セキュリティの3大要素と脅威", term: "ランサムウェア と スパイウェア", def: "ランサムウェアはファイルを暗号化して身代金を要求するマルウェア。スパイウェアは個人情報や操作履歴を密かに収集・送信するソフト。" },
+  { id: "t32", unit: "3", cat: "3-1. セキュリティの3大要素と脅威", term: "フィッシング と ソーシャルエンジニアリング", def: "フィッシングは偽メールと偽サイトでIDやカード番号を盗む手口。ソーシャルエンジニアリングは覗き見やなりすまし電話など人間の心理や隙を突く手口。" },
+  { id: "t33", unit: "3", cat: "3-1. セキュリティの3大要素と脅威", term: "DoS攻撃 と DDoS攻撃", def: "DoS攻撃は大量データを送りつけサーバをダウンさせる攻撃。DDoS攻撃は複数の踏み台端末から一斉に分散攻撃する手法。" },
+  { id: "t34", unit: "3", cat: "3-2. ネットワーク防御と認証技術", term: "VPN と ファイアウォール と DMZ", def: "VPNはネット上の仮想専用線。ファイアウォールは不正通信を遮断する防火壁。DMZ（非武装地帯）は外部公開サーバを置く緩衝領域で内部LANを守る。" },
+  { id: "t35", unit: "3", cat: "3-2. ネットワーク防御と認証技術", term: "バイオメトリクス認証（生体認証）", def: "指紋・虹彩・静脈・顔など身体的特徴で認証。本人を誤って弾く「本人拒否率」と、他人を誤って通す「他人受入率」のバランス調整が重要。" },
+  { id: "t36", unit: "3", cat: "3-2. ネットワーク防御と認証技術", term: "二要素認証（多要素認証）", def: "「知識情報（パスワード）」「所持情報（スマホ・ICカード）」「生体情報（指紋・顔）」のうち異なる2種類以上を組み合わせる認証。" },
+  { id: "t37", unit: "3", cat: "3-3. 暗号化と電子署名", term: "共通鍵暗号方式 と 公開鍵暗号方式", def: "共通鍵は暗号化と復号に同じ鍵を使用（高速だが鍵配送が課題）。公開鍵はペアの異なる鍵（受信者の公開鍵で暗号化、受信者の秘密鍵で復号）を使用。" },
+  { id: "t38", unit: "3", cat: "3-3. 暗号化と電子署名", term: "ディジタル署名 と 認証局（CA）", def: "ディジタル署名は送信者の秘密鍵で署名し、本人確認となりすまし・改ざん防止を行う。認証局（CA）は公開鍵の正当性を示すディジタル証明書を発行する。" },
+
+  // 単元4
+  { id: "t39", unit: "4", cat: "4-1. プレゼンの基本と表現技法", term: "プレゼンテーションの3要素とゴール", def: "3要素は「聞き手・目的・内容」。聞き手に「共感・理解・行動」を起こさせることが目的。" },
+  { id: "t40", unit: "4", cat: "4-1. プレゼンの基本と表現技法", term: "ノンバーバルコミュニケーション", def: "言葉以外の表情・視線・姿勢・身振りによる伝達。大人数へのアイコンタクトは「S字移動」「Z字移動」、手や指で形や大きさを示す手法は「ビジュアルハンド」。" },
+  { id: "t41", unit: "4", cat: "4-2. 話しの構成と内容構成", term: "話しの三段階構成（序論・本論・結論）", def: "序論（興味喚起・ねらい提示）→ 本論（核心・根拠や具体例）→ 結論（まとめ・メリット強調と印象づけ）。" },
+  { id: "t42", unit: "4", cat: "4-2. 話しの構成と内容構成", term: "トップダウン方式 と ボトムアップ方式", def: "トップダウン方式は「結論→根拠」の順で要点を先に伝える。ボトムアップ方式は「根拠→結論」の順で納得感を高める（時間配分に注意）。" },
+  { id: "t43", unit: "4", cat: "4-3. プレゼンの種類とツール", term: "目的別の種類（報告型・解説型・説得型）", def: "報告型（課題→原因→解決策→効果）、解説型（セミナー等で根拠や未来像を提示）、説得型（企画提案・商品販売で行動喚起）。" },
+  { id: "t44", unit: "4", cat: "4-3. プレゼンの種類とツール", term: "形態別の種類（面談・講演・コンペ）", def: "面談形式（1対1〜2の少人数商談）、講演形式（多数の聞き手への情報提供）、コンペティション形式（複数者が提案を競い顧客が決定）。" },
+  { id: "t45", unit: "4", cat: "4-3. プレゼンの種類とツール", term: "プレゼンテーションの支援ツール", def: "プロジェクタ、スクリーン、プレゼンテーションマウス（遠隔スライド操作）、レーザポインタ、書画カメラ（手元の資料や立体物を拡大投影）。" }
+];
+
+// ==========================================
+// 2. 状態管理 & LocalStorage永続化
+// ==========================================
+const STORAGE_KEY = "johoshori_exam_master_v1";
+
+let appState = {
+  totalAnswered: 0,
+  totalCorrect: 0,
+  weakIds: [],       // 不正解だったクイズIDの配列
+  masteredTerms: []  // 暗記カードで「覚えた」にした用語IDの配列
+};
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      appState = { ...appState, ...parsed };
+    }
+  } catch (e) {
+    console.warn("Storage load failed:", e);
+  }
+  updateGlobalUI();
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+  } catch (e) {
+    console.warn("Storage save failed:", e);
+  }
+  updateGlobalUI();
+}
+
+function updateGlobalUI() {
+  // ヘッダー正答率・要復習数
+  const accEl = document.getElementById("header-accuracy");
+  const weakEl = document.getElementById("header-weak-count");
+  if (appState.totalAnswered === 0) {
+    accEl.textContent = "--%";
+  } else {
+    const rate = Math.round((appState.totalCorrect / appState.totalAnswered) * 100);
+    accEl.textContent = `${rate}%`;
+  }
+  weakEl.textContent = `${appState.weakIds.length}問`;
+
+  // 単元バッジ更新
+  document.getElementById("badge-all").textContent = `全${QUIZ_DATA.length}問`;
+  ["1", "2", "3", "4"].forEach(u => {
+    const cnt = QUIZ_DATA.filter(q => q.unit === u).length;
+    document.getElementById(`badge-${u}`).textContent = `${cnt}問`;
+  });
+  document.getElementById("badge-weak").textContent = `${appState.weakIds.length}問`;
+
+  // 復習モード選択中のボタン活性制御
+  const startBtn = document.getElementById("start-quiz-btn");
+  if (selectedUnit === "weak" && appState.weakIds.length === 0) {
+    startBtn.disabled = true;
+    startBtn.textContent = "現在、復習対象の問題はありません";
+  } else {
+    startBtn.disabled = false;
+    startBtn.textContent = "テスト演習をスタートする";
+  }
+}
+
+function showToast(msg) {
+  const toast = document.getElementById("toast");
+  toast.textContent = msg;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 2200);
+}
+
+// ==========================================
+// 3. タブ切り替え
+// ==========================================
+function switchTab(tabName) {
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.tab === tabName);
+  });
+
+  document.getElementById("view-quiz").classList.toggle("hidden", tabName !== "quiz");
+  document.getElementById("view-flashcard").classList.toggle("hidden", tabName !== "flashcard");
+  document.getElementById("view-notes").classList.toggle("hidden", tabName !== "notes");
+
+  if (tabName === "flashcard") {
+    filterFlashcards();
+  } else if (tabName === "notes") {
+    renderNotes();
+  }
+}
+
+// ==========================================
+// 4. 4択クイズ演習ロジック
+// ==========================================
+let selectedUnit = "all";
+let selectedCount = 10;
+let currentQuestions = [];
+let currentIndex = 0;
+let sessionResults = [];
+let answeredCurrent = false;
+
+function selectUnit(unit) {
+  selectedUnit = unit;
+  document.querySelectorAll(".unit-card").forEach(card => {
+    card.classList.toggle("selected", card.dataset.unit === unit);
+  });
+  updateGlobalUI();
+}
+
+function selectCount(count) {
+  selectedCount = count;
+  document.querySelectorAll(".count-pill").forEach(pill => {
+    pill.classList.toggle("selected", Number(pill.dataset.count) === count);
+  });
+}
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function startQuiz() {
+  let pool = [];
+  if (selectedUnit === "all") {
+    pool = [...QUIZ_DATA];
+  } else if (selectedUnit === "weak") {
+    pool = QUIZ_DATA.filter(q => appState.weakIds.includes(q.id));
+  } else {
+    pool = QUIZ_DATA.filter(q => q.unit === selectedUnit);
+  }
+
+  if (pool.length === 0) {
+    showToast("出題できる問題がありません");
+    return;
+  }
+
+  const shuffled = shuffleArray(pool);
+  currentQuestions = shuffled.slice(0, Math.min(selectedCount, shuffled.length));
+  currentIndex = 0;
+  sessionResults = [];
+
+  document.getElementById("quiz-setup").classList.add("hidden");
+  document.getElementById("quiz-result").classList.add("hidden");
+  document.getElementById("quiz-active").classList.remove("hidden");
+
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answeredCurrent = false;
+  const qObj = currentQuestions[currentIndex];
+  const total = currentQuestions.length;
+
+  document.getElementById("q-unit-label").textContent = UNIT_NAMES[qObj.unit];
+  document.getElementById("q-counter").textContent = `第 ${currentIndex + 1} / ${total} 問`;
+  document.getElementById("q-progress").style.width = `${((currentIndex + 1) / total) * 100}%`;
+  document.getElementById("q-text").textContent = qObj.q;
+
+  const optionsEl = document.getElementById("q-options");
+  optionsEl.innerHTML = "";
+  const labels = ["ア", "イ", "ウ", "エ"];
+
+  // 選択肢の順序も毎回シャッフルして暗記防止
+  const indexedOptions = qObj.options.map((text, idx) => ({ text, isCorrect: idx === qObj.answer }));
+  const shuffledOptions = shuffleArray(indexedOptions);
+
+  shuffledOptions.forEach((opt, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "option-btn";
+    btn.innerHTML = `<span class="option-label">${labels[idx]}</span><span>${escapeHtml(opt.text)}</span>`;
+    btn.onclick = () => handleAnswer(btn, opt.isCorrect, shuffledOptions, qObj);
+    optionsEl.appendChild(btn);
+  });
+
+  const fbBox = document.getElementById("q-feedback");
+  fbBox.classList.add("hidden");
+  fbBox.classList.remove("is-correct", "is-wrong");
+}
+
+function handleAnswer(clickedBtn, isCorrect, shuffledOptions, qObj) {
+  if (answeredCurrent) return;
+  answeredCurrent = true;
+
+  const allBtns = document.querySelectorAll("#q-options .option-btn");
+  allBtns.forEach((btn, idx) => {
+    btn.disabled = true;
+    if (shuffledOptions[idx].isCorrect) {
+      btn.classList.add("correct");
+    }
+  });
+
+  if (!isCorrect) {
+    clickedBtn.classList.add("wrong");
+  }
+
+  // 学習履歴の更新
+  appState.totalAnswered += 1;
+  if (isCorrect) {
+    appState.totalCorrect += 1;
+    // 正解したら要復習リストから解除
+    appState.weakIds = appState.weakIds.filter(id => id !== qObj.id);
+  } else {
+    // 不正解なら要復習リストに追加
+    if (!appState.weakIds.includes(qObj.id)) {
+      appState.weakIds.push(qObj.id);
+    }
+  }
+  saveState();
+
+  const correctOption = shuffledOptions.find(o => o.isCorrect);
+  sessionResults.push({
+    q: qObj.q,
+    isCorrect,
+    correctText: correctOption.text,
+    exp: qObj.exp
+  });
+
+  // フィードバック表示
+  const fbBox = document.getElementById("q-feedback");
+  const fbTitle = document.getElementById("fb-title");
+  fbBox.classList.remove("hidden", "is-correct", "is-wrong");
+
+  if (isCorrect) {
+    fbBox.classList.add("is-correct");
+    fbTitle.textContent = "⭕ 正解！ナイスです！";
+  } else {
+    fbBox.classList.add("is-wrong");
+    fbTitle.textContent = `❌ 不正解…（正解：${correctOption.text}）`;
+  }
+
+  document.getElementById("fb-exp").textContent = qObj.exp;
+  document.getElementById("fb-point").innerHTML = `<strong>💡 試験ポイント：</strong>${escapeHtml(qObj.point)}`;
+
+  const nextBtn = document.getElementById("next-q-btn");
+  nextBtn.textContent = (currentIndex + 1 < currentQuestions.length) ? "次の問題へ →" : "結果を見る →";
+}
+
+function nextQuestion() {
+  if (currentIndex + 1 < currentQuestions.length) {
+    currentIndex += 1;
+    renderQuestion();
+  } else {
+    showQuizResult();
+  }
+}
+
+function showQuizResult() {
+  document.getElementById("quiz-active").classList.add("hidden");
+  document.getElementById("quiz-result").classList.remove("hidden");
+
+  const total = sessionResults.length;
+  const correctCount = sessionResults.filter(r => r.isCorrect).length;
+  const rate = Math.round((correctCount / total) * 100);
+
+  document.getElementById("res-score").textContent = `${correctCount}/${total}`;
+  document.getElementById("res-rate").textContent = `正答率 ${rate}%`;
+
+  const msgEl = document.getElementById("res-message");
+  if (rate === 100) {
+    msgEl.textContent = "🎉 パーフェクト！合格圏内バッチリです！";
+  } else if (rate >= 70) {
+    msgEl.textContent = "👏 合格ライン突破！この調子で仕上げよう！";
+  } else {
+    msgEl.textContent = "💪 伸びしろ十分！「間違えた問題だけ復習」で固めよう！";
+  }
+
+  const listEl = document.getElementById("res-review-list");
+  listEl.innerHTML = "";
+  sessionResults.forEach((item, idx) => {
+    const div = document.createElement("div");
+    div.className = `review-item ${item.isCorrect ? "good" : "bad"}`;
+    div.innerHTML = `
+      <div style="font-weight: 800; font-size: 0.9rem; margin-bottom: 4px;">
+        ${item.isCorrect ? "⭕" : "❌"} 第${idx + 1}問：${escapeHtml(item.q)}
+      </div>
+      <div style="font-size: 0.85rem; color: var(--primary); font-weight: 700; margin-bottom: 4px;">
+        正解：${escapeHtml(item.correctText)}
+      </div>
+      <div style="font-size: 0.82rem; color: var(--text-sub);">${escapeHtml(item.exp)}</div>
+    `;
+    listEl.appendChild(div);
+  });
+}
+
+function retrySameQuiz() {
+  startQuiz();
+}
+
+function backToQuizSetup() {
+  document.getElementById("quiz-active").classList.add("hidden");
+  document.getElementById("quiz-result").classList.add("hidden");
+  document.getElementById("quiz-setup").classList.remove("hidden");
+  updateGlobalUI();
+}
+
+// ==========================================
+// 5. 一問一答・暗記カードロジック
+// ==========================================
+let filteredCards = [...TERMS_DATA];
+let fcIndex = 0;
+let fcFlipped = false;
+
+function filterFlashcards() {
+  const unitVal = document.getElementById("fc-unit-select").value;
+  const onlyUnmastered = document.getElementById("fc-only-unmastered").checked;
+
+  filteredCards = TERMS_DATA.filter(item => {
+    const unitMatch = (unitVal === "all") || (item.unit === unitVal);
+    const masterMatch = !onlyUnmastered || !appState.masteredTerms.includes(item.id);
+    return unitMatch && masterMatch;
+  });
+
+  fcIndex = 0;
+  fcFlipped = false;
+  renderFlashcard();
+}
+
+function renderFlashcard() {
+  const box = document.getElementById("flashcard-box");
+  const counterEl = document.getElementById("fc-counter");
+  const unitBadge = document.getElementById("fc-unit-badge");
+  const statusBadge = document.getElementById("fc-status-badge");
+  const bodyEl = document.getElementById("fc-body");
+  const sideLabel = document.getElementById("fc-side-label");
+
+  if (filteredCards.length === 0) {
+    counterEl.textContent = "0 / 0";
+    unitBadge.textContent = "完了";
+    statusBadge.textContent = "すべて習得済み";
+    statusBadge.className = "fc-status-badge mastered";
+    bodyEl.innerHTML = `<div class="fc-term" style="font-size: 1.15rem;">🎉 該当するカードはすべて「覚えた！」になりました！</div><div class="fc-hint">チェックボックスを外すと全カードを見直せます</div>`;
+    sideLabel.textContent = "";
+    return;
+  }
+
+  const card = filteredCards[fcIndex];
+  const isMastered = appState.masteredTerms.includes(card.id);
+
+  counterEl.textContent = `${fcIndex + 1} / ${filteredCards.length}`;
+  unitBadge.textContent = UNIT_NAMES[card.unit];
+
+  if (isMastered) {
+    statusBadge.textContent = "○ 覚えた！";
+    statusBadge.className = "fc-status-badge mastered";
+  } else {
+    statusBadge.textContent = "△ 要復習";
+    statusBadge.className = "fc-status-badge unmastered";
+  }
+
+  box.classList.toggle("flipped", fcFlipped);
+  if (!fcFlipped) {
+    bodyEl.innerHTML = `
+      <div class="fc-term">${escapeHtml(card.term)}</div>
+      <div class="fc-hint">タップ（またはスペースキー）で解説を表示</div>
+    `;
+    sideLabel.textContent = "表面（キーワード）";
+  } else {
+    bodyEl.innerHTML = `
+      <div style="font-size: 0.85rem; font-weight: 800; color: var(--primary); margin-bottom: 10px;">${escapeHtml(card.term)}</div>
+      <div class="fc-def">${escapeHtml(card.def)}</div>
+    `;
+    sideLabel.textContent = "裏面（意味・試験ポイント）";
+  }
+}
+
+function flipFlashcard() {
+  if (filteredCards.length === 0) return;
+  fcFlipped = !fcFlipped;
+  renderFlashcard();
+}
+
+function nextFlashcard() {
+  if (filteredCards.length === 0) return;
+  fcIndex = (fcIndex + 1) % filteredCards.length;
+  fcFlipped = false;
+  renderFlashcard();
+}
+
+function prevFlashcard() {
+  if (filteredCards.length === 0) return;
+  fcIndex = (fcIndex - 1 + filteredCards.length) % filteredCards.length;
+  fcFlipped = false;
+  renderFlashcard();
+}
+
+function shuffleFlashcards() {
+  if (filteredCards.length === 0) return;
+  filteredCards = shuffleArray(filteredCards);
+  fcIndex = 0;
+  fcFlipped = false;
+  renderFlashcard();
+  showToast("カードをシャッフルしました");
+}
+
+function markFlashcard(mastered) {
+  if (filteredCards.length === 0) return;
+  const card = filteredCards[fcIndex];
+  if (mastered) {
+    if (!appState.masteredTerms.includes(card.id)) {
+      appState.masteredTerms.push(card.id);
+    }
+    showToast("「覚えた！」に登録しました");
+  } else {
+    appState.masteredTerms = appState.masteredTerms.filter(id => id !== card.id);
+    showToast("「要復習」に設定しました");
+  }
+  saveState();
+
+  const onlyUnmastered = document.getElementById("fc-only-unmastered").checked;
+  if (onlyUnmastered && mastered) {
+    filteredCards.splice(fcIndex, 1);
+    if (fcIndex >= filteredCards.length) fcIndex = 0;
+    fcFlipped = false;
+    renderFlashcard();
+  } else {
+    nextFlashcard();
+  }
+}
+
+// スペースキーや左右矢印でのカード操作サポート
+document.addEventListener("keydown", (e) => {
+  const fcVisible = !document.getElementById("view-flashcard").classList.contains("hidden");
+  if (!fcVisible) return;
+  if (e.code === "Space" && document.activeElement.tagName !== "BUTTON" && document.activeElement.tagName !== "SELECT") {
+    e.preventDefault();
+    flipFlashcard();
+  } else if (e.code === "ArrowRight") {
+    nextFlashcard();
+  } else if (e.code === "ArrowLeft") {
+    prevFlashcard();
+  }
+});
+
+// ==========================================
+// 6. 直前まとめノート & 赤シートモード
+// ==========================================
+let redSheetOn = false;
+
+function toggleRedSheet() {
+  redSheetOn = !redSheetOn;
+  const btn = document.getElementById("red-sheet-btn");
+  const container = document.getElementById("notes-container");
+
+  btn.classList.toggle("active", redSheetOn);
+  btn.innerHTML = redSheetOn
+    ? "<span>📕 赤シート暗記モード：ON</span>"
+    : "<span>📕 赤シート暗記モード：OFF</span>";
+
+  container.classList.toggle("red-sheet-active", redSheetOn);
+}
+
+function renderNotes() {
+  const query = document.getElementById("note-search").value.trim().toLowerCase();
+  const container = document.getElementById("notes-container");
+  container.innerHTML = "";
+  container.classList.toggle("red-sheet-active", redSheetOn);
+
+  const filtered = TERMS_DATA.filter(item => {
+    if (!query) return true;
+    return item.term.toLowerCase().includes(query) ||
+           item.def.toLowerCase().includes(query) ||
+           item.cat.toLowerCase().includes(query);
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<p style="text-align:center; padding: 32px; color: var(--text-muted);">一致する用語が見つかりませんでした。</p>`;
+    return;
+  }
+
+  // カテゴリごとにグループ化
+  const groups = {};
+  filtered.forEach(item => {
+    if (!groups[item.cat]) groups[item.cat] = [];
+    groups[item.cat].push(item);
+  });
+
+  Object.keys(groups).forEach(cat => {
+    const sec = document.createElement("div");
+    sec.className = "note-category";
+
+    const title = document.createElement("div");
+    title.className = "note-cat-title";
+    title.textContent = cat;
+    sec.appendChild(title);
+
+    const grid = document.createElement("div");
+    grid.className = "note-grid";
+
+    groups[cat].forEach(item => {
+      const card = document.createElement("div");
+      card.className = "note-card";
+
+      const termEl = document.createElement("div");
+      termEl.className = "note-term";
+      termEl.textContent = item.term;
+
+      const descEl = document.createElement("div");
+      descEl.className = "note-desc";
+      const maskSpan = document.createElement("span");
+      maskSpan.className = "maskable";
+      maskSpan.textContent = item.def;
+      maskSpan.onclick = function () {
+        if (redSheetOn) {
+          this.classList.toggle("revealed");
+        }
+      };
+      descEl.appendChild(maskSpan);
+
+      card.appendChild(termEl);
+      card.appendChild(descEl);
+      grid.appendChild(card);
+    });
+
+    sec.appendChild(grid);
+    container.appendChild(sec);
+  });
+}
+
+// ==========================================
+// 7. リセットモーダル & ユーティリティ
+// ==========================================
+function openResetModal() {
+  document.getElementById("reset-modal").classList.remove("hidden");
+}
+
+function closeResetModal() {
+  document.getElementById("reset-modal").classList.add("hidden");
+}
+
+function confirmReset() {
+  appState = {
+    totalAnswered: 0,
+    totalCorrect: 0,
+    weakIds: [],
+    masteredTerms: []
+  };
+  saveState();
+  closeResetModal();
+  showToast("学習履歴をすべてリセットしました");
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+// 初期化実行
+window.addEventListener("DOMContentLoaded", () => {
+  loadState();
+  renderNotes();
+});
+</script>
+</body>
+</html>
